@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@import "flag-icons/css/flag-icons.min.css";
+
+@theme {
+  --font-display: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", "Cairo", system-ui, sans-serif;
+
+  --color-atlas-canvas: #F1F5F8;
+  --color-atlas-surface: #FFFFFF;
+  --color-atlas-ink: #0F2235;
+  --color-atlas-muted: #52667A;
+  --color-atlas-border: #D5E0E9;
+  --color-atlas-teal: #0D7A6E;
+  --color-atlas-teal-dark: #095C53;
+  --color-atlas-coral: #D95D39;
+  --color-atlas-coral-dark: #B54424;
+  --color-atlas-amber: #D98A16;
+  --color-atlas-danger: #C83E37;
+  --color-atlas-ocean: #D7E7F2;
+  --color-atlas-land: #EDF1F4;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--color-atlas-canvas);
+    color: var(--color-atlas-ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle daylight cartographic graticule canvas */
+.atlas-bg {
+  background-color: #F1F5F8;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(13, 122, 110, 0.055), transparent 42%),
+    radial-gradient(circle at 88% 85%, rgba(217, 93, 57, 0.045), transparent 42%),
+    linear-gradient(to right, rgba(15, 34, 53, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 34, 53, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes gentle-pop {
+  0% {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shake-x {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-5px);
+  }
+  40%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes beacon-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.animate-pop {
+  animation: gentle-pop 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shake {
+  animation: shake-x 280ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-beacon {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: beacon-ring 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop,
+  .animate-shake,
+  .animate-beacon {
+    animation: none;
+  }
+}

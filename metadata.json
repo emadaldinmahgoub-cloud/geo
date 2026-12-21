@@ -1,0 +1,6 @@
+{
+  "name": "علم مين ده؟",
+  "description": "لعبة مسابقات جغرافية عربية تفاعلية للأعلام وخرائط العالم لـ 195 دولة عبر 14 مستوى متصاعد الصعوبة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
